@@ -1,0 +1,16 @@
+:root {
+  --bg-color: #fff;
+  --body: #000;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+body {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  background: var(--bg-color);
+  font-size: 16px;
+  color: var(--body);
+}
