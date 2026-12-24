@@ -7,7 +7,8 @@ import {useEffect, useState} from "react";
 
 const App = () => {
   const [countries, setCountries] = useState<CountryApi[]>([]);
-  const [showInfo, setShowInfo] = useState<CountryApi | null>(null);
+
+  const [selectedCountry, setSelectedCountry] = useState<CountryApi | null>(null);
 
 
   const fetchCountries = async () => {
@@ -37,20 +38,24 @@ const App = () => {
   }, []);
 
   console.log(countries);
+  console.log(selectedCountry);
 
   return (
     <div className="app-wrapper">
       <aside className="sidebar">
-        <CountriesList countries={countries}/>
+        <CountriesList countries={countries} onCountryClick={ setSelectedCountry }/>
       </aside>
       <main className="main-container">
-        { showInfo ? (
+        { selectedCountry ? (
             <>
-              информация по выбранной стране
+              { selectedCountry.name }
             </>
-        ) : <>
-          Выберите страну, чтобы узнать о ней больше!
-        </>}
+            ) : (
+            <>
+              Выберите страну чтобы узнать о ней больше!
+            </>
+        )}
+
       </main>
 
     </div>

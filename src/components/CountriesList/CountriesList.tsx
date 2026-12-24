@@ -1,11 +1,10 @@
 import './CountriesList.css';
 
 import type {CountryApi} from "../../interfaces.ts";
-import type {MouseEventHandler} from "react";
 
 interface Props {
     countries: CountryApi[];
-    onCountryClick: MouseEventHandler<HTMLDivElement>;
+    onCountryClick: (country: CountryApi) => void;
 }
 
 const CountriesList = ({countries, onCountryClick}: Props) => {
@@ -13,7 +12,7 @@ const CountriesList = ({countries, onCountryClick}: Props) => {
         <ul className="countries-list">
             { countries.map((country) => (
                 <li key={ country.alpha3Code }
-                    className="country-item" onClick={ onCountryClick }>
+                    className="country-item" onClick={ () => onCountryClick(country) }>
                     { country.name }
                 </li>
             )) }
