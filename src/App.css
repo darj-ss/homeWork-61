@@ -1,0 +1,11 @@
+.app-wrapper {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+}
+.sidebar {
+    height: 100vh;
+    overflow-y: auto;
+}
+.main-container {
+    padding: 0 15px;
+}

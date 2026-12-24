@@ -1,6 +1,7 @@
 :root {
   --bg-color: #fff;
   --body: #000;
+  --hover: #C8F0D5;
 }
 .container {
   max-width: 1200px;
