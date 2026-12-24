@@ -1,13 +1,13 @@
 import './CountriesList.css';
 
-import type {CountryApi} from "../../interfaces.ts";
+import type { CountryApi } from "../../interfaces.ts";
 
 interface Props {
     countries: CountryApi[];
     onCountryClick: (country: CountryApi) => void;
 }
 
-const CountriesList = ({countries, onCountryClick}: Props) => {
+const CountriesList = ({ countries, onCountryClick }: Props) => {
     return (
         <ul className="countries-list">
             { countries.map((country) => (

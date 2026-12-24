@@ -1,15 +1,18 @@
 import './App.css';
 import CountriesList from "./components/CountriesList/CountriesList.tsx";
+import MainInfo from "./components/MainInfo/MainInfo.tsx";
 import axios from "axios";
 import { BASE_URL, ALPHA_URL, FLAG_URL } from "./routes.ts";
-import type {BorderApi, CountryApi, CountryBorders} from "./interfaces.ts";
-import {useCallback, useEffect, useState} from "react";
+import type { BorderApi, CountryApi, CountryBorders } from "./interfaces.ts";
+import { useCallback, useEffect, useState } from "react";
 
 const App = () => {
   const [countries, setCountries] = useState<CountryApi[]>([]);
-
   const [selectedCountry, setSelectedCountry] = useState<CountryApi | null>(null);
+
   const [borderCountries, setBorderCountries] = useState<CountryBorders>([]);
+
+  const [isBordersLoading, setIsBordersLoaded] = useState(false);
 
 
   const fetchCountries = useCallback(async () => {
@@ -28,82 +31,55 @@ const App = () => {
 
     const countries = await Promise.all(promises);
     setCountries(countries);
-    console.log('fetchCountries');
+
+    console.log('fetchCountries function');
   }, []);
 
   const fetchBorders = useCallback(async () => {
     if(!selectedCountry) return;
-    const bordersResponse = selectedCountry.borders.map(async (c) =>
-        await axios.get<BorderApi>(BASE_URL + ALPHA_URL + c.toLowerCase()));
+    try {
+      setIsBordersLoaded(true);
+      const bordersResponse = selectedCountry.borders.map(async (c) =>
+          await axios.get<BorderApi>(BASE_URL + ALPHA_URL + c.toLowerCase()));
 
-    const responses = await Promise.all(bordersResponse);
-    const borders = responses.map(r => r.data.name);
+      const responses = await Promise.all(bordersResponse);
+      const borders = responses.map(r => r.data.name);
 
-    setBorderCountries(borders);
+      setBorderCountries(borders);
+      console.log('fetchBorders function');
+    } finally {
+      setIsBordersLoaded(false);
+    }
   }, [selectedCountry]);
 
   useEffect(() => {
-    fetchCountries().catch(console.error);
+    const load = async () => {
+      await fetchCountries();
+    };
+
+    load().catch(console.error);
+    console.log('fetchCountries useEffect');
   }, [fetchCountries]);
 
   useEffect(() => {
-    fetchBorders().catch(console.error);
+    const load = async () => {
+      await fetchBorders();
+    };
+
+    load().catch(console.error);
+    console.log('fetchBorders useEffect');
   }, [fetchBorders]);
 
 
   return (
     <div className="app-wrapper">
       <aside className="sidebar">
-        <CountriesList countries={countries} onCountryClick={ setSelectedCountry }/>
+        <CountriesList countries={ countries }
+                       onCountryClick={ setSelectedCountry }/>
       </aside>
-      <main className="main-container">
-        { selectedCountry ? (
-            <>
-              <div className="main-info">
-
-                <div className="info-wrap">
-                  <h3>
-                    { selectedCountry.name }
-                  </h3>
-                  <ul className="info">
-                    <li className="info-item">
-                      Capital: {selectedCountry.capital}
-                    </li>
-                    <li className="info-item">
-                      Population: {selectedCountry.population}
-                    </li>
-                    <li className="info-item">
-                      Area: {selectedCountry.area}
-                    </li>
-                    <li className="info-item">
-                      Region: {selectedCountry.region}
-                    </li>
-                  </ul>
-                </div>
-                <div className="flag-wrap">
-                  <img className="flag"
-                       src={selectedCountry.flag}
-                       alt={selectedCountry.name}/>
-                </div>
-
-              </div>
-              <div className="borders">
-
-                <ul className="borders-list">
-                  { borderCountries.map(border => (
-                      <li key={ border }>{border}</li>
-                  ))}
-                </ul>
-              </div>
-            </>
-            ) : (
-            <div className="without-info">
-              Выберите страну чтобы узнать о ней больше!
-            </div>
-        )}
-
-      </main>
-
+      <MainInfo selectedCountry={ selectedCountry }
+                borderCountries={ borderCountries }
+                isBordersLoading={ isBordersLoading }/>
     </div>
   )
 }

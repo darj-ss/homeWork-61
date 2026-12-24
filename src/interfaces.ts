@@ -9,6 +9,7 @@ export interface CountryApi {
     region: string;
 }
 export type CountryBorders = string[];
+
 export interface BorderApi {
     name: string;
 }

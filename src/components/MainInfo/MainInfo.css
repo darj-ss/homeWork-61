@@ -1,0 +1,49 @@
+.main-container {
+    padding: 0 15px;
+}
+.main-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+.flag {
+    width: 100%;
+    display: block;
+    box-shadow: 1px 1px 1px 0 rgba(0, 0, 0, 0.1),
+    3px 3px 10px 0 rgba(0, 0, 0, 0.05);
+}
+.flag-wrap {
+    width: 250px;
+    justify-self: flex-start;
+}
+.without-info {
+    margin-top: 30px;
+    font-weight: 500;
+}
+.country-title {
+    font-size: 24px;
+    color: var(--primary);
+}
+.info-list {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    gap: 10px;
+    font-size: 18px;
+}
+.info-list strong {
+    color: var(--primary-light);
+    font-weight: 500;
+}
+.borders {
+    font-size: 18px;
+}
+.borders h4 {
+    color: var(--primary);
+}
+.borders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

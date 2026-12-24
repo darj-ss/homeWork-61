@@ -6,20 +6,3 @@
     height: 100vh;
     overflow-y: auto;
 }
-.main-container {
-    padding: 0 15px;
-}
-.main-info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-}
-.flag {
-    width: 100%;
-}
-.flag-wrap {
-    width: 200px;
-    justify-self: flex-end;
-}
-.without-info {
-    margin-top: 30px;
-}
