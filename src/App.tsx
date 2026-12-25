@@ -31,8 +31,6 @@ const App = () => {
 
     const countries = await Promise.all(promises);
     setCountries(countries);
-
-    console.log('fetchCountries function');
   }, []);
 
   const fetchBorders = useCallback(async () => {
@@ -46,7 +44,6 @@ const App = () => {
       const borders = responses.map(r => r.data.name);
 
       setBorderCountries(borders);
-      console.log('fetchBorders function');
     } finally {
       setIsBordersLoaded(false);
     }
@@ -58,7 +55,6 @@ const App = () => {
     };
 
     load().catch(console.error);
-    console.log('fetchCountries useEffect');
   }, [fetchCountries]);
 
   useEffect(() => {
@@ -67,7 +63,6 @@ const App = () => {
     };
 
     load().catch(console.error);
-    console.log('fetchBorders useEffect');
   }, [fetchBorders]);
 
 
